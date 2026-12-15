@@ -40,6 +40,19 @@
 .spec-list b{display:block;color:#fff;font-size:13px;margin-bottom:4px}
 @media(max-width:760px){.tech-grid{grid-template-columns:1fr}.spec-list{grid-template-columns:1fr}.tech-btn{padding:7px 9px;font-size:10px}.spec-table{font-size:12px}.spec-panel{padding:17px}.compare-wrap{padding:12px}}
 
+
+.projection-scene:before{content:'';position:absolute;z-index:1;inset:-30%;pointer-events:none;background:conic-gradient(from 0deg at 30% 55%,transparent 0 22%,#ff52751c 24%,transparent 28% 34%,#5dffbb1b 37%,transparent 41% 48%,#5dbbff22 52%,transparent 57%);filter:blur(18px);animation:rgbOrbit 9s linear infinite}
+.projection-scene:after{content:'';position:absolute;z-index:3;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff10 48%,transparent 58%);transform:translateX(-100%);animation:cinemaSweep 6s ease-in-out infinite}
+.projection-picture{background-size:180% 180%;animation:pictureGlow 7s ease-in-out infinite alternate}
+.projector-lens{animation:lensGlow 2.4s ease-in-out infinite alternate}
+.atmos-stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,#05050b66 100%);animation:roomBreath 5s ease-in-out infinite alternate}
+@keyframes rgbOrbit{to{transform:rotate(360deg)}}
+@keyframes cinemaSweep{0%,18%{transform:translateX(-110%)}70%,100%{transform:translateX(110%)}}
+@keyframes pictureGlow{from{background-position:0% 50%;filter:saturate(1)}to{background-position:100% 50%;filter:saturate(1.45) brightness(1.12)}}
+@keyframes lensGlow{from{box-shadow:0 0 10px #54dfff88}to{box-shadow:0 0 30px #54dfff,0 0 55px #54dfff66}}
+@keyframes roomBreath{from{opacity:.35}to{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.projection-scene:before,.projection-scene:after,.projection-picture,.projector-lens,.atmos-stage:after{animation:none!important}}
+
 /* Final accessibility polish */
 .skip-link{position:fixed;top:8px;left:8px;z-index:1000;padding:10px 14px;background:#fff;color:#09090d;border-radius:8px;transform:translateY(-150%)}.skip-link:focus{transform:translateY(0)}
 a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #71d9ff;outline-offset:3px}html{scroll-padding-top:84px}.spec-panel{overflow-wrap:anywhere}.compare-wrap{max-width:100%;overflow:hidden}
@@ -161,18 +174,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </div>
 <div class="compare-controls"><label for="pictureCompare" style="font-size:12px;font-weight:700">Drag to reveal the RGB laser-style image</label><input id="pictureCompare" type="range" min="0" max="100" value="50" aria-label="Compare standard 4K look with RGB laser look"></div>
 <div class="compare-caption">Visual demonstration only. Both sides use the same source image with different display treatments. This is not a measured A/B projection test, a photograph of Apsara’s screen, or a verified comparison against another theatre.</div>
-</div>
-<div class="spec-panel reveal">
-<h3>Apsara Theatre · Core technology</h3>
-<table class="spec-table">
-<tr><td>Projection brand / type</td><td>Christie · RGB laser cinema projection</td></tr>
-<tr><td>Advertised resolution class</td><td>4K</td></tr>
-<tr><td>Colour illumination</td><td>Red, green and blue laser primaries (RGB)</td></tr>
-<tr><td>Audio format</td><td>Dolby Atmos</td></tr>
-<tr><td>Loudspeaker brand</td><td>JBL</td></tr>
-<tr><td>Venue</td><td>Apsara Theatre, Rajamahendravaram (Rajahmundry)</td></tr>
-</table>
-
 </div>
 <div class="spec-panel reveal">
 <h3>How to compare two theatres fairly</h3>
